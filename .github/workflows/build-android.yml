@@ -25,6 +25,7 @@ jobs:
           mkdir -p ../scripts
           printf '#!/bin/sh\nexit 0\n' > ../scripts/net.sh
           chmod +x ../scripts/net.sh
+          export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
           make -j$(nproc) build ARCH=armv8 COMP=ndk
           ls -la stockfish
 
