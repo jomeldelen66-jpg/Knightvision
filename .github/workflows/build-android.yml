@@ -22,6 +22,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: |
+          sed -i 's/build: net/build:/' Makefile
           make -j$(nproc) build ARCH=armv8 COMP=ndk
           ls -la stockfish
 
