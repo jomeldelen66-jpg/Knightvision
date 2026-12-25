@@ -1,37 +1,33 @@
 name: Build KnightVision Android
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Android NDK
-        uses: nttld/setup-ndk@v1
-        id: setup-ndk
-        with:
-          ndk-version: r26d
-
-      - name: Build arm64-v8a binary
-        env:
-          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-        run: |
-          mkdir -p ../scripts
-          printf '#!/bin/sh\nexit 0\n' > ../scripts/net.sh
-          chmod +x ../scripts/net.sh
-          export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
-          make -j$(nproc) build ARCH=armv8 COMP=ndk
-          ls -la stockfish
-
-      - name: Rename and upload binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: KnightVision-arm64-v8a
-          path: stockfish
+​on:
+push:
+branches: [ main ]
+workflow_dispatch:
+​jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v4
+​- name: Setup Android NDK
+uses: nttld/setup-ndk@v1
+id: setup-ndk
+with:
+ndk-version: r26d
+​- name: Build arm64-v8a binary
+env:
+ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+run: |
+export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:PATH"
+mkdir -p ../scripts nnue
+printf '#!/bin/sh\nexit 0\n' > ../scripts/net.sh
+chmod +x ../scripts/net.sh
+cp -r network.* nnue_* nnue/ 2>/dev/null || true
+make -j(nproc) build ARCH=armv8 COMP=ndk
+ls -la stockfish
+​- name: Rename and upload binary
+uses: actions/upload-artifact@v4
+with:
+name: KnightVision-arm64-v8a
+path: stockfish
 
